@@ -24,6 +24,7 @@
     "lib": "lib"
   },
   "scripts": {
-    "test": "npm test"
+    "test": "npm test",
+    "start": "npx serve ."
   }
 }
