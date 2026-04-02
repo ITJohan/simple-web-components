@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    .custom-error {
+      display: none;
+      color: #d93025;
+    }
+
+    input:user-invalid+.custom-error {
+      display: block;
+    }
+  </style>
+  <script type="module">
+    import "./lib/form-validator.js"
+  </script>
+  <title>Simple web components</title>
+</head>
+
+<body>
+  <form-validator>
+    <form>
+      <div>
+        <label for="name">Name:</label>
+        <input id="name" type="text" required>
+        <span class="custom-error">Error</span>
+      </div>
+      <div>
+        <label for="age">Age:</label>
+        <input id="age" type="number" min="0" max="99" required>
+        <span class="custom-error">Error</span>
+      </div>
+      <button type="submit">Submit</button>
+    </form>
+  </form-validator>
+</body>
+
+</html>
