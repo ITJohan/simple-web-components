@@ -14,28 +14,29 @@
       display: block;
     }
   </style>
-  <script type="module">
-    import "./lib/form-validator.js"
-  </script>
+  <script src="./lib/form-validator.js" type="module"></script>
+  <script src="./lib/request-handler.js" type="module"></script>
   <title>Simple web components</title>
 </head>
 
 <body>
-  <form-validator>
-    <form>
-      <div>
-        <label for="name">Name:</label>
-        <input id="name" type="text" required>
-        <span class="custom-error">Error</span>
-      </div>
-      <div>
-        <label for="age">Age:</label>
-        <input id="age" type="number" min="0" max="99" required>
-        <span class="custom-error">Error</span>
-      </div>
-      <button type="submit">Submit</button>
-    </form>
-  </form-validator>
+  <request-handler>
+    <form-validator>
+      <form method="POST" action="/test">
+        <div>
+          <label for="name">Name:</label>
+          <input id="name" type="text" required>
+          <span class="custom-error">Error</span>
+        </div>
+        <div>
+          <label for="age">Age:</label>
+          <input id="age" type="number" min="0" max="99" required>
+          <span class="custom-error">Error</span>
+        </div>
+        <button type="submit">Submit</button>
+      </form>
+    </form-validator>
+  </request-handler>
 </body>
 
 </html>
